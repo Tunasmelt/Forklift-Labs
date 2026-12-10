@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useContact } from "./ContactProvider";
 
 const nav = [
   { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
   { label: "Labs", href: "#labs" },
+  { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const openContact = useContact();
 
   // Lock background scroll while the mobile menu is open, and let Escape
   // close it — the panel otherwise behaves like an inline dropdown, not a
@@ -30,6 +33,11 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
+    <>
+    <div className="topbar">
+      <span className="label">Taking on new projects</span>
+      <button type="button" className="label rule-link" onClick={openContact}>Start one →</button>
+    </div>
     <header>
       <div className="wrap nav">
         <a className="logo" href="#top" onClick={() => setMenuOpen(false)}>
@@ -43,6 +51,7 @@ export default function Header() {
               {item.label}
             </a>
           ))}
+          <button type="button" className="label header-cta" onClick={openContact}>Start a project</button>
         </nav>
 
         <button
@@ -69,8 +78,16 @@ export default function Header() {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="label mobile-cta"
+            onClick={() => { setMenuOpen(false); openContact(); }}
+          >
+            Start a project →
+          </button>
         </div>
       </nav>
     </header>
+    </>
   );
 }
