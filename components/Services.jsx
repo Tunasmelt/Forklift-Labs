@@ -12,10 +12,6 @@ export default function Services() {
         <div className="service-grid">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 110} className="service">
-              <div className="service-chrome label">
-                <span>{s.file}</span>
-                <span>{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
-              </div>
               <div className="service-card">
                 <p>{s.body}</p>
                 <h3>{s.title}</h3>

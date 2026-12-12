@@ -79,12 +79,6 @@ export const projects = [
   },
 ];
 
-export const labs = [
-  { n: "01", title: "Docify", body: "Verified RAG over documents — every citation checked against source." },
-  { n: "02", title: "Cerebro", body: "Personal documents turned into a queryable, auditable knowledge graph." },
-  { n: "03", title: "Reminisce", body: "Persistent, shared AI context across every call, session, and teammate." },
-];
-
 // ── Site content ────────────────────────────────────────────────────────
 // Everything below drives the homepage sections. Edit freely: no component
 // changes needed.
@@ -93,17 +87,14 @@ export const services = [
   {
     body: "I design and build web products end to end — architecture, backend, interface, and the boring parts that keep it running.",
     title: "Product engineering",
-    file: "product-engineering.lift",
   },
   {
     body: "Retrieval, agents and AI features that show their work — answers you can trace back to a source, not a black box.",
     title: "Applied AI systems",
-    file: "applied-ai.lift",
   },
   {
     body: "Editorial websites for businesses that deserve better than a template — distinctive, fast, and easy to keep current.",
     title: "Websites for brands",
-    file: "brand-web.lift",
   },
 ];
 

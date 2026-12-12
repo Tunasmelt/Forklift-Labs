@@ -17,11 +17,6 @@ export default function Hero() {
 
   return (
     <section className="hero wrap">
-      <div className="hero-top">
-        <span className="label" style={{ color: "var(--accent)" }}>Independent engineering practice</span>
-        <span className="label" style={{ color: "var(--muted-foreground)" }}>Selected work / 2026</span>
-      </div>
-
       <div className="hero-main">
         <div className="hero-copy">
           <h1>
