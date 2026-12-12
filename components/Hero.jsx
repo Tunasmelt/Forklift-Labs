@@ -1,7 +1,6 @@
 "use client";
 
 import ForkliftScene from "./ForkliftScene";
-import { useContact } from "./ContactProvider";
 
 const capabilities = [
   "Product engineering",
@@ -13,8 +12,6 @@ const capabilities = [
 ];
 
 export default function Hero() {
-  const openContact = useContact();
-
   return (
     <section className="hero wrap">
       <div className="hero-main">
@@ -22,12 +19,8 @@ export default function Hero() {
           <h1>
             Let me do the
             <br />
-            <em className="hl-lift">heavy lifting.</em>
+            <em>heavy lifting.</em>
           </h1>
-          <div className="hero-ctas">
-            <button type="button" className="hero-btn" onClick={openContact}>Start a project</button>
-            <a className="label rule-link" href="#work">See the work →</a>
-          </div>
         </div>
         <ForkliftScene />
       </div>
