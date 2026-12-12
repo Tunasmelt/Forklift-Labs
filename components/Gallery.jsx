@@ -20,10 +20,6 @@ export default function Gallery() {
       <div className="wrap">
         <Reveal className="section-head">
           <h2>Selected work</h2>
-          <span>
-            <span className="hover-hint">Hover to pause / click to open</span>
-            <span className="touch-hint">Tap to open</span>
-          </span>
         </Reveal>
       </div>
       <div className="marquee-viewport">

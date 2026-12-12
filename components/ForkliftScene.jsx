@@ -1,13 +1,8 @@
-"use client";
-
-import { useState } from "react";
-
 /*
   The hero scene: a forklift drives in, a block of code drops onto its pallet,
   the truck takes the hit, then lifts the load. Pure CSS keyframes on SVG
   groups (see .fl-* in globals.css). Every group's resting transform is its
   final pose, so reduced-motion users simply see the finished scene.
-  Replaying remounts the SVG via `key`, which restarts every animation.
 */
 
 const CODE = [
@@ -22,12 +17,9 @@ const CODE = [
 ];
 
 export default function ForkliftScene() {
-  const [run, setRun] = useState(0);
-
   return (
     <div className="scene">
       <svg
-        key={run}
         className="scene-svg"
         viewBox="0 0 560 380"
         role="img"
@@ -153,14 +145,6 @@ export default function ForkliftScene() {
           <circle className="d4" cx="484" cy="325" r="3.5" />
         </g>
       </svg>
-
-      <button type="button" className="scene-replay" onClick={() => setRun((r) => r + 1)}>
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M3 3v5h5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Drop it again
-      </button>
     </div>
   );
 }

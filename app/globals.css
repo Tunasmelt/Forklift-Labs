@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
-  /* Keeps anchor-jump targets (#work, #labs, #about, #contact) from
+  /* Keeps anchor-jump targets (#work, #about, #contact) from
      landing underneath the sticky header, which would otherwise clip
      the top of whichever section was just scrolled to. */
   scroll-padding-top: 76px;
@@ -179,14 +179,12 @@ nav.links a:hover { color: var(--accent); }
 
 /* Hero */
 .hero { padding: 64px 0 40px; }
-.hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes hero-in {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .hero-top,
   .hero h1,
   .hero-second-row {
     animation: hero-in 0.8s var(--ease-editorial) both;
@@ -227,13 +225,6 @@ nav.links a:hover { color: var(--accent); }
 .section-head span { color: var(--muted-foreground); }
 .section-head span .accent { color: var(--accent); }
 
-/* "Hover to pause" is meaningless on a touchscreen with no hover state —
-   swap to touch-appropriate copy purely by media feature, no JS/UA sniffing. */
-.touch-hint { display: none; }
-@media (hover: none) {
-  .hover-hint { display: none; }
-  .touch-hint { display: inline; }
-}
 
 .marquee-viewport { position: relative; overflow: hidden; }
 .marquee-viewport::before,
@@ -637,7 +628,7 @@ footer.site-footer a:hover { color: var(--accent); }
 /* ── Intro: forklift pushes the cover panel off-screen ─────────────────── */
 html[data-intro="playing"] { overflow: hidden; }
 html[data-intro="seen"] .intro { display: none; }
-html[data-intro="playing"] :is(.hero-top, .hero h1, .hero-second-row, .scene *) { animation-play-state: paused !important; }
+html[data-intro="playing"] :is(.hero h1, .hero-second-row, .scene *) { animation-play-state: paused !important; }
 
 .intro { position: fixed; inset: 0; z-index: 100; overflow: clip; cursor: pointer; --truck-w: clamp(170px, 24vw, 320px); }
 .intro-rig { position: absolute; inset: 0; will-change: transform; }
@@ -736,12 +727,6 @@ nav.links { align-items: center; }
 .fl-mast-inner { transform: translateY(-32px); }
 .fl-dust circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .fl-beacon-glow { opacity: 0.45; }
-.scene-replay {
-  position: absolute; right: 0; bottom: -4px; display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-  background: none; border: 0; color: var(--muted-foreground); padding: 6px 0; cursor: pointer;
-}
-.scene-replay:hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hl-lift { animation: hl-underline 0.7s var(--ease-editorial) 2.55s both; }
@@ -757,7 +742,6 @@ nav.links { align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero h1 em.hl-lift { background-size: 100% 0.06em; }
-  .scene-replay { display: none; }
 }
 @keyframes hl-underline { to { background-size: 100% 0.06em; } }
 @keyframes fl-drive { from { transform: translateX(-340px); } }
@@ -777,7 +761,6 @@ nav.links { align-items: center; }
 
 /* ── Services: code-window cards ───────────────────────────────────────── */
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.service-chrome { display: flex; justify-content: space-between; padding: 0 2px 10px; color: var(--muted-foreground); text-transform: none; letter-spacing: 0.06em; }
 .service-card {
   min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
   padding: 28px; background: var(--bg); border: 1px solid var(--ink);
@@ -818,36 +801,20 @@ nav.links { align-items: center; }
 .faq-list details p { margin: 0; padding: 0 48px 24px 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.65; }
 
 /* ── Footer grid + wordmark ────────────────────────────────────────────── */
-.site-footer-grid { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 32px; text-align: left; }
+.site-footer-grid { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: left; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 14px; }
 .foot-col .label { color: var(--muted-foreground); margin-bottom: 4px; }
 .foot-col a:hover { color: var(--accent); }
-.foot-card { border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in oklab, var(--secondary) 60%, transparent); }
-.foot-card-title { margin: 0 !important; font-family: var(--f-serif); font-weight: 500; font-size: 20px; color: var(--ink) !important; }
-.foot-card-sub { margin: 0 0 6px !important; font-size: 13px; }
-.foot-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); font-family: var(--f-sans); font-size: 14px; color: var(--ink); cursor: pointer; transition: border-color 0.25s ease, color 0.25s ease; }
-.foot-row:hover { border-color: var(--accent); color: var(--accent); }
-footer.site-footer { margin-top: 48px; }
+/* Sized to the content column (container units), so it spans the wrap edge
+   to edge at any width and is never cropped by the page end. */
+.contact .wrap { container-type: inline-size; }
 .wordmark {
-  margin: 32px 0 -0.2em !important; max-width: none !important; white-space: nowrap; user-select: none; text-align: center;
-  font-family: var(--f-serif); font-weight: 500; font-size: clamp(56px, 15vw, 214px); line-height: 1; letter-spacing: -0.045em;
+  margin: 56px 0 0 !important; max-width: none !important; white-space: nowrap; user-select: none; text-align: center;
+  font-family: var(--f-serif); font-weight: 500; font-size: 19.6cqi; line-height: 0.9; letter-spacing: -0.045em;
 }
-.contact .wordmark { color: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
-.contact { overflow: hidden; }
-
-/* ── Dock nav ──────────────────────────────────────────────────────────── */
-.dock {
-  position: fixed; left: 50%; bottom: 18px; z-index: 30; display: flex; gap: 6px; align-items: center;
-  transform: translate(-50%, 140%); opacity: 0; pointer-events: none;
-  transition: transform 0.5s var(--ease-editorial), opacity 0.4s ease;
-}
-.dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-.dock-pill { display: flex; gap: 2px; padding: 4px; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(16px); border: 1px solid var(--border); box-shadow: 0 12px 30px -14px oklch(0.19 0.006 60 / 0.45); }
-.dock-pill a { padding: 9px 13px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); transition: color 0.25s, background 0.25s; }
-.dock-pill a:hover { color: var(--ink); }
-.dock-pill a.on { background: var(--secondary); color: var(--ink); }
-.dock .btn { height: 42px; padding: 0 18px; border: 0; background: var(--ink); color: var(--primary-foreground); font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease; }
-.dock .btn:hover { background: var(--accent); }
+.contact .wordmark { color: color-mix(in oklab, var(--ink) 13%, var(--bg)); }
+.contact { padding-bottom: 0; }
+.contact footer.site-footer { margin-top: 24px; justify-content: flex-end; }
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
@@ -857,7 +824,6 @@ footer.site-footer { margin-top: 48px; }
   .service-card { min-height: 0; }
   .faq-grid { grid-template-columns: 1fr; gap: 28px; }
   .site-footer-grid { grid-template-columns: 1fr 1fr 1fr; }
-  .foot-card { grid-column: 1 / -1; }
 
   .track { padding-top: 0; padding-left: 60px; }
   .track-line { top: 0; bottom: 0; left: 24px; right: auto; width: 1px; height: auto; }
@@ -871,7 +837,6 @@ footer.site-footer { margin-top: 48px; }
   .topbar { gap: 12px; }
   nav.links .header-cta { display: none; }
   .site-footer-grid { grid-template-columns: 1fr 1fr; }
-  .dock-pill a:not(.on) { display: none; }
   .intro-truck { bottom: 10vh; }
 }
 .hero-main h1 { font-size: clamp(48px, 6.4vw, 96px); max-width: none; }

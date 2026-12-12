@@ -6,7 +6,6 @@ import { useContact } from "./ContactProvider";
 const nav = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
-  { label: "Labs", href: "#labs" },
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
 ];
