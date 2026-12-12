@@ -6,7 +6,6 @@ export default function About() {
       <div className="wrap">
         <Reveal className="section-head">
           <h2 className="display" style={{ fontSize: 36 }}>About Forklift Labs</h2>
-          <span className="label" style={{ color: "var(--muted-foreground)" }}>Small by design</span>
         </Reveal>
         <div className="about">
           <Reveal className="large">

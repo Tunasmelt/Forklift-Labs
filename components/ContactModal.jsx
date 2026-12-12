@@ -175,10 +175,6 @@ export default function ContactModal({ open, onClose }) {
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>
             </form>
-
-            <div className="contact-alt">
-              <a className="mail rule-link" href="mailto:hello@forkliftlabs.dev">hello@forkliftlabs.dev</a>
-            </div>
           </>
         )}
       </div>
