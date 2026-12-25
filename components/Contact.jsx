@@ -39,8 +39,8 @@ export default function Contact() {
           </div>
           <div className="foot-col">
             <span className="label">Social</span>
-            <a className="rule-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a className="rule-link" href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="rule-link" href="https://github.com/Tunasmelt" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a className="rule-link" href="https://www.linkedin.com/in/ismh" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
         </div>
 
